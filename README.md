@@ -68,6 +68,19 @@ mvn verify
 java -jar target/airngreen.jar
 ```
 
+## Releases
+
+Every tag matching `v*.*.*` triggers the
+[release workflow](.github/workflows/release.yml), which runs `mvn verify` and
+publishes `airngreen-<version>.jar` with a SHA-256 checksum on the GitHub
+releases page. To cut a release, bump the version in `pom.xml`, then tag the
+commit:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
 For development, `mvn exec:java` runs the application directly. To point the
 client at a stub service, pass a system property:
 

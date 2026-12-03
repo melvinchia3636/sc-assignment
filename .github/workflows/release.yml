@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish the jar
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Read the release version
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Build, test and measure coverage
+        run: mvn -B verify
+
+      - name: Stage the release asset
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          mkdir -p dist
+          cp target/airngreen.jar "dist/airngreen-${version}.jar"
+          cd dist
+          shasum -a 256 "airngreen-${version}.jar" > "airngreen-${version}.jar.sha256"
+
+      - name: Publish the GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: Air & Green ${{ github.ref_name }}
+          generate_release_notes: true
+          body: |
+            Desktop build for **Air & Green**, the SDG 11 air quality and green
+            space monitor.
+
+            ## Run it
+
+            Requires Java 17 or newer.
+
+            ```bash
+            java -jar airngreen-${{ steps.version.outputs.version }}.jar
+            ```
+
+            Verify the download with the attached `.sha256` file:
+
+            ```bash
+            shasum -a 256 -c airngreen-${{ steps.version.outputs.version }}.jar.sha256
+            ```
+          files: |
+            dist/*.jar
+            dist/*.sha256
+          fail_on_unmatched_files: true
