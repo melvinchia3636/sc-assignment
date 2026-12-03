@@ -1,15 +1,23 @@
 package dev.melvinchia3636.airngreen.ui;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 
+import javax.swing.BorderFactory;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.WindowConstants;
 
 /** Main window: four tabs and a shared status line. */
 public final class MainFrame extends JFrame {
+
+    private static final String DATA_SOURCES = "Air quality: WAQI  ·  Green spaces: © OpenStreetMap contributors (ODbL)";
+    private static final Color MUTED = new Color(0x616161);
+    private static final Color RULE = new Color(0xDDDDDD);
 
     /**
      * Creates the window.
@@ -39,7 +47,28 @@ public final class MainFrame extends JFrame {
         tabs.addTab("Reports", reports);
         tabs.addTab("Alerts", alerts);
 
+        JPanel footer = new JPanel(new BorderLayout());
+        footer.add(status, BorderLayout.NORTH);
+        footer.add(sourcesLabel(), BorderLayout.SOUTH);
+
         add(tabs, BorderLayout.CENTER);
-        add(status, BorderLayout.SOUTH);
+        add(footer, BorderLayout.SOUTH);
+    }
+
+    private JLabel sourcesLabel() {
+        JLabel sources = new JLabel(DATA_SOURCES);
+        sources.setFont(sources.getFont().deriveFont(Font.PLAIN, 10f));
+        sources.setForeground(MUTED);
+        sources.setBorder(
+            BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 0, 0, RULE),
+                BorderFactory.createEmptyBorder(2, 12, 4, 12)
+            )
+        );
+        sources.setToolTipText(
+            "https://waqi.info  ·  https://www.openstreetmap.org/copyright"
+        );
+
+        return sources;
     }
 }

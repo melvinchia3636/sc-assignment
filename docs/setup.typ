@@ -50,7 +50,7 @@
   )
 
   set text(font: serif, size: 10.5pt, lang: "en")
-  set par(justify: true, leading: 0.72em, spacing: 9pt)
+  set par(justify: true, leading: 0.72em, spacing: 16pt)
 
   // Headings: numbered, sans, ink.
   set heading(numbering: "1.1")
@@ -67,7 +67,7 @@
         #v(0.2em)
       ]
     } else if it.level == 2 {
-      block(above: 1.4em, below: 0.7em, width: 100%)[
+      block(above: 1.4em, below: 1.1em, width: 100%)[
         #set text(font: sans, size: 12pt, weight: "bold", fill: ink)
         #set par(justify: false, leading: 0.6em)
         #if it.numbering != none [

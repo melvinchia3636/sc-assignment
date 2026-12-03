@@ -39,10 +39,9 @@
   set text(font: serif, size: 10.5pt, fill: ink, lang: "en")
 
   align(center)[
-    #image("assets/taylors-logo.png", width: 8.4cm)
+    #image("assets/taylors-logo.png", width: 7cm)
   ]
 
-  v(1.4em)
   align(center)[
     #text(font: sans, size: 12pt, tracking: 0.14em, fill: muted)[
       SCHOOL OF COMPUTER SCIENCE \
@@ -88,7 +87,6 @@
     #text(font: sans, size: 8pt, tracking: 0.16em, fill: muted)[GROUP MEMBERS]
   ]
 
-  v(0.65em)
   align(center)[
     #table(
       columns: (0.9cm, 6.3cm, 3.0cm, 3.0cm),
@@ -125,12 +123,5 @@
         line: false,
       ),
     )
-  ]
-
-  v(1fr)
-  align(center)[
-    #text(font: sans, size: 8pt, fill: muted)[
-      Group 01 · Software Construction (CSC62604 / CSC61204)
-    ]
   ]
 }
